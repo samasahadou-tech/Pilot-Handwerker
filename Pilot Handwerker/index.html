@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HandwerkPilot AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js für Diagramme -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="dark-mode">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">⚡</div>
+            <span class="logo-text">HandwerkPilot <span class="ai-badge">AI</span></span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">HAUPTMENÜ</div>
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+                <div class="nav-indicator"></div>
+            </a>
+            <a href="#" class="nav-item" data-page="auftraege">
+                <i data-lucide="clipboard-list"></i>
+                <span>Aufträge</span>
+                <span class="nav-badge">5</span>
+            </a>
+            <a href="#" class="nav-item" data-page="ki-analyse">
+                <i data-lucide="brain-circuit"></i>
+                <span>KI-Analyse</span>
+                <span class="nav-badge new">NEU</span>
+            </a>
+            <a href="#" class="nav-item" data-page="kalender">
+                <i data-lucide="calendar"></i>
+                <span>Kalender</span>
+            </a>
+            <a href="#" class="nav-item" data-page="chat">
+                <i data-lucide="message-square"></i>
+                <span>KI-Assistent</span>
+            </a>
+
+            <div class="nav-section-label">VERWALTUNG</div>
+            <a href="#" class="nav-item" data-page="finanzen">
+                <i data-lucide="euro"></i>
+                <span>Finanzen</span>
+            </a>
+            <a href="#" class="nav-item" data-page="kunden">
+                <i data-lucide="users"></i>
+                <span>Kunden</span>
+            </a>
+            <a href="#" class="nav-item" data-page="einstellungen">
+                <i data-lucide="settings"></i>
+                <span>Einstellungen</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">TM</div>
+            <div class="user-info">
+                <span class="user-name">Thomas Müller</span>
+                <span class="user-role">Meister · SHK</span>
+            </div>
+            <i data-lucide="log-out" class="logout-icon"></i>
+        </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content" id="mainContent">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="page-title" id="pageTitle">
+                    <h1>Dashboard</h1>
+                    <p>Guten Morgen, Thomas! Du hast <span class="highlight">3 dringende Aufträge</span> heute.</p>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Auftrag, Kunde suchen...">
+                </div>
+                <button class="topbar-btn" id="notifBtn">
+                    <i data-lucide="bell"></i>
+                    <span class="notif-dot"></span>
+                </button>
+                <button class="topbar-btn theme-toggle" id="themeToggle">
+                    <i data-lucide="sun"></i>
+                </button>
+                <button class="btn-primary" onclick="showNeuerAuftrag()">
+                    <i data-lucide="plus"></i>
+                    Neuer Auftrag
+                </button>
+            </div>
+        </header>
+
+        <!-- ========== PAGES ========== -->
+
+        <!-- DASHBOARD PAGE -->
+        <div class="page active" id="page-dashboard">
+
+            <!-- KPI CARDS -->
+            <div class="kpi-grid">
+                <div class="kpi-card" data-trend="up">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #667eea, #764ba2)">
+                        <i data-lucide="euro"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Umsatz (Monat)</span>
+                        <span class="kpi-value" data-count="18450">0 €</span>
+                        <span class="kpi-trend up">↑ 12% vs. Vormonat</span>
+                    </div>
+                </div>
+                <div class="kpi-card" data-trend="up">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c)">
+                        <i data-lucide="clipboard-check"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Aufträge (Monat)</span>
+                        <span class="kpi-value" data-count="47">0</span>
+                        <span class="kpi-trend up">↑ 8% vs. Vormonat</span>
+                    </div>
+                </div>
+                <div class="kpi-card" data-trend="down">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe)">
+                        <i data-lucide="clock"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Ø Reaktionszeit</span>
+                        <span class="kpi-value" data-count="23">0 Min</span>
+                        <span class="kpi-trend down">↓ 5 Min besser</span>
+                    </div>
+                </div>
+                <div class="kpi-card" data-trend="up">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7)">
+                        <i data-lucide="star"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Kundenbewertung</span>
+                        <span class="kpi-value">4.9 ⭐</span>
+                        <span class="kpi-trend up">↑ 0.2 Punkte</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN GRID -->
+            <div class="dashboard-grid">
+
+                <!-- CHART -->
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3>Umsatz & Aufträge (6 Monate)</h3>
+                        <div class="chart-tabs">
+                            <button class="chart-tab active" data-chart="umsatz">Umsatz</button>
+                            <button class="chart-tab" data-chart="auftraege">Aufträge</button>
+                        </div>
+                    </div>
+                    <canvas id="mainChart" height="120"></canvas>
+                </div>
+
+                <!-- KI STATUS -->
+                <div class="card ki-status-card">
+                    <div class="card-header">
+                        <h3><i data-lucide="brain-circuit"></i> KI-Status</h3>
+                        <span class="status-badge active">Aktiv</span>
+                    </div>
+                    <div class="ki-stats">
+                        <div class="ki-stat">
+                            <div class="ki-stat-ring" data-percent="94">
+                                <svg viewBox="0 0 36 36">
+                                    <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <path class="ring-fill" stroke-dasharray="94, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                </svg>
+                                <span>94%</span>
+                            </div>
+                            <p>Erkennungsgenauigkeit</p>
+                        </div>
+                        <div class="ki-stat">
+                            <div class="ki-stat-ring" data-percent="87">
+                                <svg viewBox="0 0 36 36">
+                                    <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <path class="ring-fill" style="stroke: #f093fb" stroke-dasharray="87, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                </svg>
+                                <span>87%</span>
+                            </div>
+                            <p>Zeitschätzung</p>
+                        </div>
+                        <div class="ki-stat">
+                            <div class="ki-stat-ring" data-percent="91">
+                                <svg viewBox="0 0 36 36">
+                                    <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <path class="ring-fill" style="stroke: #43e97b" stroke-dasharray="91, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                </svg>
+                                <span>91%</span>
+                            </div>
+                            <p>Kunden-Matching</p>
+                        </div>
+                    </div>
+                    <div class="ki-activity">
+                        <div class="ki-activity-item">
+                            <div class="activity-dot green"></div>
+                            <span>Schadenserkennung läuft</span>
+                        </div>
+                        <div class="ki-activity-item">
+                            <div class="activity-dot blue"></div>
+                            <span>3 Angebote werden optimiert</span>
+                        </div>
+                        <div class="ki-activity-item">
+                            <div class="activity-dot yellow"></div>
+                            <span>Routenplanung für morgen</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AUFTRÄGE HEUTE -->
+                <div class="card auftraege-card">
+                    <div class="card-header">
+                        <h3>Aufträge Heute</h3>
+                        <button class="btn-ghost" onclick="navigateTo('auftraege')">Alle anzeigen →</button>
+                    </div>
+                    <div class="auftraege-list" id="dashboardAuftraege"></div>
+                </div>
+
+                <!-- SCHNELLAKTIONEN -->
+                <div class="card quick-actions-card">
+                    <div class="card-header">
+                        <h3>Schnellaktionen</h3>
+                    </div>
+                    <div class="quick-actions-grid">
+                        <button class="quick-action" onclick="navigateTo('ki-analyse')">
+                            <div class="qa-icon" style="background: linear-gradient(135deg, #667eea, #764ba2)">
+                                <i data-lucide="camera"></i>
+                            </div>
+                            <span>Foto analysieren</span>
+                        </button>
+                        <button class="quick-action" onclick="startDiktat()">
+                            <div class="qa-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c)">
+                                <i data-lucide="mic"></i>
+                            </div>
+                            <span>Bericht diktieren</span>
+                        </button>
+                        <button class="quick-action" onclick="erstelleAngebot()">
+                            <div class="qa-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe)">
+                                <i data-lucide="file-text"></i>
+                            </div>
+                            <span>KI-Angebot</span>
+                        </button>
+                        <button class="quick-action" onclick="navigateTo('kalender')">
+                            <div class="qa-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7)">
+                                <i data-lucide="calendar-plus"></i>
+                            </div>
+                            <span>Termin planen</span>
+                        </button>
+                        <button class="quick-action" onclick="navigateTo('chat')">
+                            <div class="qa-icon" style="background: linear-gradient(135deg, #fa709a, #fee140)">
+                                <i data-lucide="bot"></i>
+                            </div>
+                            <span>KI fragen</span>
+                        </button>
+                        <button class="quick-action" onclick="showNeuerAuftrag()">
+                            <div class="qa-icon" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb)">
+                                <i data-lucide="plus-circle"></i>
+                            </div>
+                            <span>Neuer Auftrag</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GEWERK VERTEILUNG -->
+                <div class="card gewerk-card">
+                    <div class="card-header">
+                        <h3>Gewerk-Verteilung</h3>
+                    </div>
+                    <div class="gewerk-content">
+                        <canvas id="gewerkChart" height="200"></canvas>
+                        <div class="gewerk-legend" id="gewerkLegend"></div>
+                    </div>
+                </div>
+
+                <!-- AKTUELLE BENACHRICHTIGUNGEN -->
+                <div class="card notif-card">
+                    <div class="card-header">
+                        <h3>KI-Empfehlungen</h3>
+                        <span class="notif-count">4</span>
+                    </div>
+                    <div class="notif-list" id="kiEmpfehlungen"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- AUFTRÄGE PAGE -->
+        <div class="page" id="page-auftraege">
+            <div class="page-toolbar">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="alle">Alle</button>
+                    <button class="filter-btn" data-filter="neu">Neu</button>
+                    <button class="filter-btn" data-filter="aktiv">Aktiv</button>
+                    <button class="filter-btn" data-filter="abgeschlossen">Abgeschlossen</button>
+                    <button class="filter-btn dringend" data-filter="dringend">🔴 Dringend</button>
+                </div>
+                <button class="btn-primary" onclick="showNeuerAuftrag()">
+                    <i data-lucide="plus"></i> Neuer Auftrag
+                </button>
+            </div>
+            <div class="auftraege-table-container">
+                <table class="auftraege-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Kunde</th>
+                            <th>Problem</th>
+                            <th>Gewerk</th>
+                            <th>Dringlichkeit</th>
+                            <th>Status</th>
+                            <th>KI-Score</th>
+                            <th>Aktionen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="auftraegeTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- KI-ANALYSE PAGE -->
+        <div class="page" id="page-ki-analyse">
+            <div class="ki-analyse-container">
+                <div class="card upload-card">
+                    <div class="card-header">
+                        <h3><i data-lucide="brain-circuit"></i> KI-Schadenserkennung</h3>
+                        <span class="status-badge active">KI Bereit</span>
+                    </div>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📸</div>
+                        <h4>Foto oder Video hochladen</h4>
+                        <p>Ziehe Dateien hierher oder klicke zum Auswählen</p>
+                        <input type="file" id="fileInput" accept="image/*,video/*" hidden>
+                        <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                            <i data-lucide="upload"></i> Datei wählen
+                        </button>
+                    </div>
+                    <div class="voice-input-area">
+                        <p>Oder Problem beschreiben:</p>
+                        <div class="voice-input-row">
+                            <input type="text" id="problemInput" placeholder="z.B. 'Die Heizung macht ein komisches Geräusch und Fehlercode E3...'">
+                            <button class="btn-mic" id="micBtn" onclick="toggleMic()">
+                                <i data-lucide="mic"></i>
+                            </button>
+                            <button class="btn-primary" onclick="analyseStarten()">
+                                <i data-lucide="zap"></i> Analysieren
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KI ANALYSE ERGEBNIS -->
+                <div class="card analyse-result-card" id="analyseResult" style="display:none">
+                    <div class="card-header">
+                        <h3>🤖 KI-Analyse Ergebnis</h3>
+                        <div class="analyse-confidence">
+                            <span>Konfidenz:</span>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                            <span id="confidenceText">0%</span>
+                        </div>
+                    </div>
+                    <div id="analyseContent"></div>
+                    <div class="analyse-actions">
+                        <button class="btn-primary" onclick="auftragErstellen()">
+                            <i data-lucide="clipboard-plus"></i> Auftrag erstellen
+                        </button>
+                        <button class="btn-secondary" onclick="angebotErstellen()">
+                            <i data-lucide="file-text"></i> Angebot erstellen
+                        </button>
+                        <button class="btn-ghost" onclick="resetAnalyse()">
+                            Neu analysieren
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KALENDER PAGE -->
+        <div class="page" id="page-kalender">
+            <div class="card kalender-card">
+                <div class="card-header">
+                    <h3>Terminkalender</h3>
+                    <div class="kalender-nav">
+                        <button class="btn-ghost" onclick="prevWeek()">← Zurück</button>
+                        <span id="kalenderTitle">Diese Woche</span>
+                        <button class="btn-ghost" onclick="nextWeek()">Weiter →</button>
+                    </div>
+                </div>
+                <div class="kalender-grid" id="kalenderGrid"></div>
+            </div>
+        </div>
+
+        <!-- CHAT PAGE -->
+        <div class="page" id="page-chat">
+            <div class="card chat-card">
+                <div class="card-header">
+                    <div class="chat-header-info">
+                        <div class="chat-avatar">🤖</div>
+                        <div>
+                            <h3>HandwerkPilot AI Assistent</h3>
+                            <span class="status-badge active">Online</span>
+                        </div>
+                    </div>
+                    <button class="btn-ghost" onclick="clearChat()">Chat leeren</button>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Hallo Thomas! Ich bin dein KI-Assistent. Ich kann dir bei Folgendem helfen:</p>
+                            <ul>
+                                <li>Schadensbeschreibungen analysieren</li>
+                                <li>Angebote vorbereiten</li>
+                                <li>Materialkosten schätzen</li>
+                                <li>Technische Fragen beantworten</li>
+                            </ul>
+                            <p>Was kann ich für dich tun?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-suggestions" id="chatSuggestions">
+                    <button onclick="sendSuggestion('Was kostet eine Heizungswartung?')">💬 Was kostet eine Heizungswartung?</button>
+                    <button onclick="sendSuggestion('Erstelle ein Angebot für Badezimmer-Renovierung')">💬 Angebot Badezimmer</button>
+                    <button onclick="sendSuggestion('Fehlercode E3 Viessmann Therme')">💬 Fehlercode E3 Viessmann</button>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Frag mich etwas..." onkeypress="handleChatKey(event)">
+                    <button class="btn-mic" onclick="toggleChatMic()">
+                        <i data-lucide="mic"></i>
+                    </button>
+                    <button class="btn-primary" onclick="sendChatMessage()">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FINANZEN PAGE -->
+        <div class="page" id="page-finanzen">
+            <div class="finanzen-grid">
+                <div class="card">
+                    <div class="card-header"><h3>Offene Rechnungen</h3></div>
+                    <div class="rechnungen-list" id="rechnungenList"></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Einnahmen (2024)</h3></div>
+                    <canvas id="finanzenChart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- KUNDEN PAGE -->
+        <div class="page" id="page-kunden">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Kundenverwaltung</h3>
+                    <input type="text" placeholder="Kunden suchen..." class="search-inline" oninput="filterKunden(this.value)">
+                </div>
+                <div class="kunden-grid" id="kundenGrid"></div>
+            </div>
+        </div>
+
+        <!-- EINSTELLUNGEN PAGE -->
+        <div class="page" id="page-einstellungen">
+            <div class="einstellungen-grid">
+                <div class="card">
+                    <div class="card-header"><h3>KI-Einstellungen</h3></div>
+                    <div class="settings-form">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Automatische Angebotserstellung</h4>
+                                <p>KI erstellt Angebotsentwürfe automatisch</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Dringlichkeits-Erkennung</h4>
+                                <p>KI priorisiert Aufträge automatisch</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Automatische Routen-Optimierung</h4>
+                                <p>Optimiert Fahrwege täglich um 6 Uhr</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Sprach-zu-Text aktivieren</h4>
+                                <p>Baustellenberichte per Diktat</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Profil-Einstellungen</h3></div>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" value="Thomas Müller">
+                        </div>
+                        <div class="form-group">
+                            <label>Betrieb</label>
+                            <input type="text" value="Müller SHK GmbH">
+                        </div>
+                        <div class="form-group">
+                            <label>Gewerk</label>
+                            <select>
+                                <option selected>Sanitär, Heizung, Klima</option>
+                                <option>Elektro</option>
+                                <option>Dachdecker</option>
+                                <option>Maler</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>PLZ-Radius</label>
+                            <input type="range" min="5" max="100" value="30">
+                            <span>30 km</span>
+                        </div>
+                        <button class="btn-primary">Speichern</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========== MODALS ========== -->
+
+    <!-- NEUER AUFTRAG MODAL -->
+    <div class="modal-overlay" id="neuerAuftragModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Neuen Auftrag erstellen</h3>
+                <button onclick="closeModal('neuerAuftragModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Kunde</label>
+                    <input type="text" placeholder="Name oder Kundennummer" id="neuerAuftragKunde">
+                </div>
+                <div class="form-group">
+                    <label>Problem beschreiben</label>
+                    <textarea placeholder="Beschreibe das Problem..." id="neuerAuftragProblem" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Gewerk</label>
+                        <select id="neuerAuftragGewerk">
+                            <option>Sanitär/Heizung</option>
+                            <option>Elektro</option>
+                            <option>Dachdecker</option>
+                            <option>Maler</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Dringlichkeit</label>
+                        <select id="neuerAuftragDringlichkeit">
+                            <option>Normal</option>
+                            <option>Hoch</option>
+                            <option>Notfall</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-primary ki-btn" onclick="kiAuftragErstellen()">
+                    <i data-lucide="zap"></i> KI-Auftrag erstellen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p id="loadingText">KI analysiert...</p>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/auftraege.js"></script>
+    <script src="js/ki-analyse.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
